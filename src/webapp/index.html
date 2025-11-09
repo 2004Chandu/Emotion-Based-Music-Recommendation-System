@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Emotion Recognition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-wave"></div>
+                <h1>Music Emotion Recognition System</h1>
+            </div>
+            <p class="subtitle">Upload or record audio to detect emotions and get personalized music recommendations</p>
+        </header>
+        <main>
+            <section class="upload-section">
+                <div class="audio-input">
+                    <h2>Upload Audio or Record Live</h2>
+                    <input type="file" id="audioFile" accept="audio/*">
+                    <button id="recordButton">🎤 Record Audio</button>
+                </div>
+            </section>
+        </main>
+        
+        <div class="emotion-result" id="emotionResult">
+            <h3>Detected Emotion: <span id="emotionText">-</span></h3>
+            <div id="recommendedMusic" class="recommended-music"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('audioFile').addEventListener('change', processAudio);
+        
+        function processAudio(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Here you'd typically send file to backend for processing
+                // For demonstration, we'll simulate emotion detection
+                const emotions = ['Happy', 'Sad', 'Angry', 'Calm', 'Excited'];
+                const randomEmotion = emotions[Math.floor(Math.random() * emotions.length)];
+                
+                document.getElementById('emotionText').textContent = randomEmotion;
+                displayRecommendedMusic(randomEmotion);
+            }
+        }
+
+        function displayRecommendedMusic(emotion) {
+    const musicRecommendations = {
+        'Happy': [
+            { name: 'Classic', url: 'C:/Users/chait/Desktop/Demo/Reco/Happy/Hindi.mp3' },
+            { name: 'Hindi', url: 'C:/Users/chait/Desktop/Demo/Reco/Happy/Hindi.mp3' },
+            { name: 'Kannada', url: 'C:/Users/chait/Desktop/Demo/Reco/Happy/Kannada.mp3' }
+        ],
+        'Sad': [
+            { name: 'Classic', url: 'C:/Users/chait/Desktop/Demo/Reco/Sad/Classic.mp3' },
+            { name: 'Hindi', url: 'C:/Users/chait/Desktop/Demo/Reco/Sad/Hindi.mp3' },
+            { name: 'Kannada', url: 'C:/Users/chait/Desktop/Demo/Reco/Sad/Kannada.mp3' }
+        ],
+        'Angry': [
+            { name: 'Classic', url: 'C:/Users/chait/Desktop/Demo/Reco\Angry/Snehidhane.mp3' },
+            { name: 'Hindi', url: 'C:/Users/chait/Desktop/Demo/Reco/Angry/Hindi.mp3' },
+            { name: 'Kannada', url: 'C:/Users/chait/Desktop/Demo/Reco/Angry/Mellage.mp3' }
+        ],
+        'Calm': [
+            { name: 'Classic', url: 'C:/Users/chait/Desktop/Demo/Reco/Calm/Classic.mp3' },
+            { name: 'Hindi', url: 'C:/Users/chait/Desktop/Demo/Reco/Hindi.mp3' },
+            { name: 'Kannada', url: 'C:/Users/chait/Desktop/Demo/Reco/Calm/Mugulu Nage Title Track.mp3' }
+        ],
+        'Excited': [
+            { name: 'Classic', url: 'C:/Users/chait/Desktop/Demo/Reco/Excited/Classic.mp3' },
+            { name: 'Hindi', url: 'C:/Users/chait/Desktop/Demo/Reco/Excited/Hindi.mp3' },
+            { name: 'Kannada', url: 'C:/Users/chait/Desktop/Demo/Reco/Excited/Karavali.mp3' }
+        ]
+    };
+
+    const recommendedDiv = document.getElementById('recommendedMusic');
+    recommendedDiv.innerHTML = '<h4>Recommended Music:</h4>';
+    
+    musicRecommendations[emotion].forEach(song => {
+        recommendedDiv.innerHTML += `<p><a href="${song.url}" target="_blank">${song.name}</a></p>`;
+    });
+}
+
+
+        // function displayRecommendedMusic(emotion) {
+        //     const musicRecommendations = {
+        //         'Happy': [
+        //     { name: 'Upbeat Pop', url: 'https://www.youtube.com/results?search_query=upbeat+pop' },
+        //     { name: 'Dance Hits', url: 'https://www.youtube.com/results?search_query=dance+hits' },
+        //     { name: 'Energetic Rock', url: 'https://www.youtube.com/results?search_query=energetic+rock' }
+        // ],
+        // 'Sad': [
+        //     { name: 'Soft Piano', url: 'https://www.youtube.com/results?search_query=soft+piano' },
+        //     { name: 'Acoustic Ballads', url: 'https://www.youtube.com/results?search_query=acoustic+ballads' },
+        //     { name: 'Melancholic Jazz', url: 'https://www.youtube.com/results?search_query=melancholic+jazz' }
+        // ],
+        // 'Angry': [
+        //     { name: 'Heavy Metal', url: 'https://www.youtube.com/results?search_query=heavy+metal' },
+        //     { name: 'Punk Rock', url: 'https://www.youtube.com/results?search_query=punk+rock' },
+        //     { name: 'Aggressive Electronic', url: 'https://www.youtube.com/results?search_query=aggressive+electronic' }
+        // ],
+        // 'Calm': [
+        //     { name: 'Ambient Soundscapes', url: 'https://www.youtube.com/results?search_query=ambient+soundscapes' },
+        //     { name: 'Meditation Music', url: 'https://www.youtube.com/results?search_query=meditation+music' },
+        //     { name: 'Classical', url: 'https://www.youtube.com/results?search_query=classical+music' }
+        // ],
+        // 'Excited': [
+        //     { name: 'Techno', url: 'https://www.youtube.com/results?search_query=techno' },
+        //     { name: 'Party Anthems', url: 'https://www.youtube.com/results?search_query=party+anthems' },
+        //     { name: 'Electronic Dance', url: 'https://www.youtube.com/results?search_query=electronic+dance' }
+        // ]
+        //     };
+
+        //     const recommendedDiv = document.getElementById('recommendedMusic');
+        //     recommendedDiv.innerHTML = '<h4> Recommended Music: </h4>';
+            
+        //     musicRecommendations[emotion].forEach(song => {
+        //         recommendedDiv.innerHTML += `<p>${song}</p>`;
+        //     });
+        // }
+    </script>
+    <script src="js/scripts.js"></script>
+
+</body>
+</html> 
